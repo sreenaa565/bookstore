@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookoe - Online Book Store website</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="book-filter.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .error {
+        color: red;
+        font-size: 13px;
+        margin-top: 5px;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="registration">
+      <h3>Registration</h3>
+      <div class="registration-form">
+        <h4>Create New Account</h4>
+        <p>If you don't have an account with us, Please Create new account.</p>
+
+        <!-- Registration Form -->
+        <form id="registrationForm">
+          <div class="input-form">
+            <div class="input-field">
+              <label for="name">Username *</label>
+              <input type="text" id="name" placeholder="Your Name" />
+              <span class="error" id="nameError">Username must be at least 3 characters</span>
+            </div>
+
+            <div class="input-field">
+              <label for="email">Email *</label>
+              <input type="email" id="email" placeholder="Your Email" />
+              <span class="error" id="emailError">Enter a valid email address</span>
+            </div>
+
+            <div class="input-field">
+              <label for="password">Password *</label>
+              <input type="password" id="password" placeholder="Password" />
+              <span class="error" id="passwordError">Password must be at least 6 characters</span>
+            </div>
+
+            <div class="input-field">
+              <label for="cpassword">Confirm Password *</label>
+              <input type="password" id="cpassword" placeholder="Confirm Password" />
+              <span class="error" id="cpasswordError">Passwords do not match</span>
+            </div>
+
+            <p>
+              Your personal data will be used to support your experience throughout this
+              website, to manage access to your account, and for other purposes described in our
+              <a href="">privacy policy</a>
+            </p>
+
+            <button type="submit">Create Account</button>
+            <p>Already Have an Account ? <a href="login.html">Login Now</a></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <script>
+      document.getElementById("registrationForm").addEventListener("submit", function (e) {
+        e.preventDefault(); // stop form submit
+
+        let valid = true;
+
+        // Username validation
+        const name = document.getElementById("name").value.trim();
+        const nameError = document.getElementById("nameError");
+        if (name.length < 3) {
+          document.getElementById("name").classList.add("invalid");
+          nameError.style.display = "block";
+          valid = false;
+        } else {
+          document.getElementById("name").classList.remove("invalid");
+          nameError.style.display = "none";
+        }
+
+        // Email validation
+        const email = document.getElementById("email").value.trim();
+        const emailError = document.getElementById("emailError");
+        const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if (email === "" || !email.match(emailPattern)) {
+          document.getElementById("email").classList.add("invalid");
+          emailError.style.display = "block";
+          valid = false;
+        } else {
+          document.getElementById("email").classList.remove("invalid");
+          emailError.style.display = "none";
+        }
+
+        // Password validation
+        const password = document.getElementById("password").value.trim();
+        const passwordError = document.getElementById("passwordError");
+        if (password.length < 6) {
+          document.getElementById("password").classList.add("invalid");
+          passwordError.style.display = "block";
+          valid = false;
+        } else {
+          document.getElementById("password").classList.remove("invalid");
+          passwordError.style.display = "none";
+        }
+
+        // Confirm password validation
+        const cpassword = document.getElementById("cpassword").value.trim();
+        const cpasswordError = document.getElementById("cpasswordError");
+        if (cpassword !== password || cpassword === "") {
+          document.getElementById("cpassword").classList.add("invalid");
+          cpasswordError.style.display = "block";
+          valid = false;
+        } else {
+          document.getElementById("cpassword").classList.remove("invalid");
+          cpasswordError.style.display = "none";
+        }
+
+        // If all fields are valid
+        if (valid) {
+          alert("Registration Successful ✅");
+          // Example: window.location.href = "login.html";
+        }
+      });
+    </script>
+  </body>
+</html>
